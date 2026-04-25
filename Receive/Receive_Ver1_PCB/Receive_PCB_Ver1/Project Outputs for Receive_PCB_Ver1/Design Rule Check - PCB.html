@@ -1,0 +1,456 @@
+<html>
+<head>
+<META http-equiv="Content-Type" content="text/html">
+<style type="text/css">
+		h1, h2, h3, h4, h5, h6 {
+			font-family : segoe ui;
+			color : black;
+			background-color : #EDE7D9;
+			padding: 0.3em;
+		}
+
+		h1 {
+			font-size: 1.2em;
+		}		
+
+		h2 {
+			font-size: 1.2em;
+		}
+
+		body {
+			font-family : segoe ui;
+		}
+
+		td, th {
+			padding: 0.5em;
+			text-align : left;
+			width: 10em;
+		}
+		th {
+			background-color : #EEEEEE;
+
+		}
+		th.column1, td.column1 {
+			text-align: left;
+			width : auto;
+		}
+		table {
+			width : 100%;
+			font-size: 0.9em;
+		}
+
+		.DRC_summary_header {
+			padding-bottom : 0.1em;
+			border : 0px solid black;
+			width: 100%;
+			align: left;
+		}
+
+		.DRC_summary_header_col1,
+		.DRC_summary_header_col2, 
+		.DRC_summary_header_col3 {
+			color : black;
+			font-size:100%;
+			padding : 0em;
+			padding-top : 0.2em;
+			padding-bottom 0.2em;
+			border : 0px solid black;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.DRC_summary_header_col1 {
+			font-weight: bold;
+			width: 9em;
+		}
+
+		.DRC_summary_header_col2 {
+			width: 0.1em;
+		
+		}
+
+		.DRC_summary_header_col3 {
+			width : auto;
+		}
+
+		.header_holder {
+		    Width = 100%;
+		    border = 0px solid green;
+		    padding = 0;
+		}
+
+
+		.front_matter, .front_matter_column1, .front_matter_column2, .front_matter_column3
+		{
+			left : 0;
+			top : 0;
+			padding: 0em;
+			padding-top : 0.1em;
+			border : 0px solid black;
+			width : 100%;
+			vertical-align: top;
+			text-align: left;
+		}
+
+		.front_matter_column1 {
+			width : 8em;
+			font-weight: bold;
+		}
+
+		.front_matter_column2 {
+			width: 0.1em;
+		}
+
+		.front_matter_column3 {
+			width : auto;
+		}
+
+		.total_column1, .total_column {
+			font-weight : bold;
+		}
+		.total_column1 {
+			text-align : left;
+		}
+		.warning, .error {
+			color : red;
+			font-weight : bold;
+		}
+		tr.onmouseout_odd {
+			background-color : #white;
+		}
+		tr.onmouseout_even { 
+			background-color : #FAFAFA;
+		}
+		tr.onmouseover_odd, tr.onmouseover_even { 
+			background-color : #EEEEEE;
+		} 
+		a:link, a:visited, .q a:link,.q a:active,.q {
+			color: #21489e; 
+		}
+		a:link.callback, a:visited.callback { 
+			color: #21489e;
+		}
+		a:link.customize, a:visited.customize {
+			color: #C0C0C0;
+			position: absolute; 
+			right: 10px;
+		}	
+		p.contents_level1 {
+			font-weight : bold;
+			font-size : 110%;
+			margin : 0.5em;
+		}
+		p.contents_level2 {
+			position : relative;
+			left : 20px;
+			margin : 0.5em;
+		}
+	</style><script type="text/javascript">
+		function coordToMils(coord) {
+			var number = coord / 10000;
+			
+			if (number != number.toFixed(3))
+				number = number.toFixed(3);
+
+			return number + 'mil'
+		}
+
+		function coordToMM(coord) {
+			var number = 0.0254 * coord / 10000;
+			
+			if (number != number.toFixed(4))
+				number = number.toFixed(4);
+			
+			return number + 'mm'
+		}
+	
+		function convertCoord(coordNode, units) {
+			for (var i = 0; i < coordNode.childNodes.length; i++) {
+				coordNode.removeChild(coordNode.childNodes[i]);
+			}
+
+			var coord = coordNode.getAttribute('value');
+			if (coord != null) {
+				if (units == 'mm') {
+					textNode = document.createTextNode(coordToMM(coord));
+					coordNode.appendChild(textNode);
+				} else if (units == 'mil') {
+					textNode = document.createTextNode(coordToMils(coord));		
+					coordNode.appendChild(textNode);	
+				}
+			}
+		}
+	
+		function convertUnits(unitNode, units) {
+			for (var i = 0; i < unitNode.childNodes.length; i++) {
+				unitNode.removeChild(unitNode.childNodes[i]);		
+			}
+		
+			textNode = document.createTextNode(units); 
+			unitNode.appendChild(textNode);
+		}
+	
+		function changeUnits(radio_input, units) {
+			if (radio_input.checked) {
+			
+				var elements = document.getElementsByName('coordinate');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertCoord(elements[i], units);
+					}
+				}
+	
+				var elements = document.getElementsByName('units');
+				if (elements) {
+					for (var i = 0; i < elements.length; i++) {
+						convertUnits(elements[i], units);
+					}
+				}
+			}
+		}
+	</script><title>Design Rule Verification Report</title>
+</head>
+<body onload=""><img ALT="Altium" src="
+			file://C:\Users\Public\Documents\Altium\AD26\Templates\AD_logo.png
+		"><h1>Design Rule Verification Report</h1>
+<table class="header_holder">
+<td class="column1">
+<table class="front_matter">
+<tr class="front_matter">
+<td class="front_matter_column1">Date:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">3/27/2026</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">7:52:33 AM</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Elapsed Time:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3">00:00:00</td>
+</tr>
+<tr class="front_matter">
+<td class="front_matter_column1">Filename:</td>
+<td class="front_matter_column2"></td>
+<td class="front_matter_column3"><a href="file:///C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc" class="file"><acronym title="C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc">C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc</acronym></a></td>
+</tr>
+</table>
+</td>
+<td class="column2">
+<table class="DRC_summary_header">
+<tr>
+<td class="DRC_summary_header_col1">Warnings:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3">0</td></tr>
+<tr>
+<td class="DRC_summary_header_col1">Rule Violations:</td>
+<td class="DRC_summary_header_col2"></td>
+<td class="DRC_summary_header_col3" style="color : red">36</td></tr>
+</table>
+</td>
+</table><a name="IDXIUAKIZGOKJBNRJ30JQFCUBCBPJS5LYP41AQFJE14OIINTZBLB"><h2>Summary</h2></a><table>
+<tr>
+<th class="column1">Warnings</th>
+<th class="column2">Count</th>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">0</td>
+</tr>
+</table><br><table>
+<tr>
+<th class="column1">Rule Violations</th>
+<th class="column2">Count</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID5Z2WFFZJ20YAJK45ZXIJLJDFJGYI1ZTVYCHMWVKWUUESLI2CHRXD">Clearance Constraint (Gap=10mil) (All),(All)</a></td>
+<td class="column2">2</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDRC5INXFBUWCQHQBN1GMLVXDNPZVLMIC3NOCTTN4WXS302FHX0EI">Short-Circuit Constraint (Allowed=No) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#ID3R5IW3LATD4WUREETOP424JDXLS0DXM5CQBVBSFBU4PMXGFFHI">Un-Routed Net Constraint ( (All) )</a></td>
+<td class="column2">5</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDQXASQXKLVFGOD4CZLWKKLOWIRHGW2TI1QSVQXWNEWHZF2XDESZNG">Modified Polygon (Allow modified: No), (Allow shelved: No)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDLBFTW2HFEOMOMB2R0L3PW4FHJB4KRELKIW55OLCNKOWWM3LUSHFK">Width Constraint (Min=10mil) (Max=50mil) (Preferred=40mil) (All)</a></td>
+<td class="column2">4</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDCZKVVL1VHK3MJFKMIR4QMC1RSCNF4Y43U1RK3ICX414USCSLKAII">Routing Topology Rule(Topology=Shortest) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDCKCSUY5EY5LWMMMFG5YK20FEADS1QRDQCD5TNUIHZQRNWTER5D0K">Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDBLIZ1F03IWADJWXHDV4OFSU4MGXZ1UDE2XGJWRJMSBJ1RW0F35PC">Hole Size Constraint (Min=1mil) (Max=100mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDSZESQGVZX1DNOFGIRPIRSBLVROICLCB5ZYVUCNB5MZKTWR4TQJ3K">Hole To Hole Clearance (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDUW2D1HWSKRMFBVSQZ13D0TZAUILDIAT1UDJXHJLWO43ZZJMEOLEC">Minimum Solder Mask Sliver (Gap=10mil) (All),(All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDTN1JKBACTY1UYZ1NN0YNXKRCLI0KM34RZ1L0YBTMYJBIMWF3ZAJ">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</a></td>
+<td class="column2">13</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDDNWX21J0T543FDMHCZ4OPASAMIIG5YMB3ST3BSKBTBGCAZGRUPNO">Silk to Silk (Clearance=10mil) (All),(All)</a></td>
+<td class="column2">12</td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="#IDVKKZTQX2Q2AEJCGYAAPIB5YYXBXUDTH04WXO01OJTLMARGTOCJNM">Net Antennae (Tolerance=0mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="#IDEB5IJ41FQOU0OVAIOQLWMHKXYFZ3RZQB0SAHTMGYXEZFYAB2XUI">Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)</a></td>
+<td class="column2">0</td>
+</tr>
+<tr>
+<td style="font-weight : bold; text-align : right" class="column1">Total</td>
+<td style="font-weight : bold" class="column2">36</td>
+</tr>
+</table><br><a name="ID5Z2WFFZJ20YAJK45ZXIJLJDFJGYI1ZTVYCHMWVKWUUESLI2CHRXD"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Clearance Constraint (Gap=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2617.132mil|Location2.X=2628.382mil|Location1.Y=3444.495mil|Location2.Y=3455.745mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2617.132mil|Location2.X=2628.382mil|Location1.Y=3444.495mil|Location2.Y=3455.745mil|Absolute=True">Clearance Constraint: (9.11mil &lt; 10mil) Between Region (0 hole(s)) Bottom Layer And Track (2572.421mil,3474.573mil)(2620.517mil,3474.573mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2617.132mil|Location2.X=2628.382mil|Location1.Y=3444.495mil|Location2.Y=3455.745mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2617.132mil|Location2.X=2628.382mil|Location1.Y=3444.495mil|Location2.Y=3455.745mil|Absolute=True">Clearance Constraint: (9.11mil &lt; 10mil) Between Region (0 hole(s)) Bottom Layer And Track (2620.517mil,3474.573mil)(2670.517mil,3524.573mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="ID3R5IW3LATD4WUREETOP424JDXLS0DXM5CQBVBSFBU4PMXGFFHI"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Un-Routed Net Constraint ( (All) )</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2581mil|Location2.X=3800mil|Location1.Y=2124.573mil|Location2.Y=2330mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2581mil|Location2.X=3800mil|Location1.Y=2124.573mil|Location2.Y=2330mil|Absolute=True">Un-Routed Net Constraint: Net GND Between Pad U1-19(2681mil,2224.573mil) on Multi-Layer And Track (3700mil,2230mil)(3735mil,2265mil) on Bottom Layer </acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665mil|Location2.X=1675mil|Location1.Y=1695mil|Location2.Y=4420mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665mil|Location2.X=1675mil|Location1.Y=1695mil|Location2.Y=4420mil|Absolute=True">Un-Routed Net Constraint: Track (1670mil,1700mil)(1670mil,4415mil) on Bottom Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665mil|Location2.X=4150mil|Location1.Y=1695mil|Location2.Y=1705mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665mil|Location2.X=4150mil|Location1.Y=1695mil|Location2.Y=1705mil|Absolute=True">Un-Routed Net Constraint: Track (1670mil,1700mil)(4145mil,1700mil) on Bottom Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665mil|Location2.X=4150mil|Location1.Y=4410mil|Location2.Y=4420mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1665mil|Location2.X=4150mil|Location1.Y=4410mil|Location2.Y=4420mil|Absolute=True">Un-Routed Net Constraint: Track (1670mil,4415mil)(4145mil,4415mil) on Bottom Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4140mil|Location2.X=4150mil|Location1.Y=1695mil|Location2.Y=4420mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4140mil|Location2.X=4150mil|Location1.Y=1695mil|Location2.Y=4420mil|Absolute=True">Un-Routed Net Constraint: Track (4145mil,1700mil)(4145mil,4415mil) on Bottom Layer Dead Copper - Net Not Assigned.</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDLBFTW2HFEOMOMB2R0L3PW4FHJB4KRELKIW55OLCNKOWWM3LUSHFK"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Width Constraint (Min=10mil) (Max=50mil) (Preferred=40mil) (All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1663.5mil|Location2.X=1676.5mil|Location1.Y=3051mil|Location2.Y=3064.405mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1663.5mil|Location2.X=1676.5mil|Location1.Y=3051mil|Location2.Y=3064.405mil|Absolute=True">Width Constraint: Track (1670mil,1700mil)(1670mil,4415mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2901mil|Location2.X=2918.69mil|Location1.Y=1693.5mil|Location2.Y=1706.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2901mil|Location2.X=2918.69mil|Location1.Y=1693.5mil|Location2.Y=1706.5mil|Absolute=True">Width Constraint: Track (1670mil,1700mil)(4145mil,1700mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2901mil|Location2.X=2918.69mil|Location1.Y=4408.5mil|Location2.Y=4421.5mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2901mil|Location2.X=2918.69mil|Location1.Y=4408.5mil|Location2.Y=4421.5mil|Absolute=True">Width Constraint: Track (1670mil,4415mil)(4145mil,4415mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4138.5mil|Location2.X=4151.5mil|Location1.Y=3051mil|Location2.Y=3064.405mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=4138.5mil|Location2.X=4151.5mil|Location1.Y=3051mil|Location2.Y=3064.405mil|Absolute=True">Width Constraint: Track (4145mil,1700mil)(4145mil,4415mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDTN1JKBACTY1UYZ1NN0YNXKRCLI0KM34RZ1L0YBTMYJBIMWF3ZAJ"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk To Solder Mask (Clearance=10mil) (IsPad),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1852.482mil|Location2.X=1863.732mil|Location1.Y=3068.974mil|Location2.Y=3080.224mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1852.482mil|Location2.X=1863.732mil|Location1.Y=3068.974mil|Location2.Y=3080.224mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (5.355mil &lt; 10mil) Between Arc (1835mil,3097.706mil) on Top Overlay And Pad NRF24L01*-GND(1885mil,3047.706mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.355mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2179.678mil|Location2.X=2190.928mil|Location1.Y=3634.375mil|Location2.Y=3645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2179.678mil|Location2.X=2190.928mil|Location1.Y=3634.375mil|Location2.Y=3645.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (8.578mil &lt; 10mil) Between Arc (2228.05mil,3640mil) on Top Overlay And Pad R1-1(2150mil,3640mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [8.579mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2409.483mil|Location2.X=2420.733mil|Location1.Y=3634.375mil|Location2.Y=3645.625mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2409.483mil|Location2.X=2420.733mil|Location1.Y=3634.375mil|Location2.Y=3645.625mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.755mil &lt; 10mil) Between Arc (2372.5mil,3640mil) on Top Overlay And Pad R1-2(2450mil,3640mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [7.755mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1958.359mil|Location2.X=1966.025mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1958.359mil|Location2.X=1966.025mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-CE(1985mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1958.359mil|Location2.X=1966.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1958.359mil|Location2.X=1966.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-CSN(1985mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1856.167mil|Location2.X=1863.833mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1856.167mil|Location2.X=1863.833mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-GND(1885mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2158.359mil|Location2.X=2166.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2158.359mil|Location2.X=2166.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-IRQ(2185mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2158.359mil|Location2.X=2166.025mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2158.359mil|Location2.X=2166.025mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-MISO(2185mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2058.359mil|Location2.X=2066.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2058.359mil|Location2.X=2066.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-MOSI(2085mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2058.359mil|Location2.X=2066.025mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2058.359mil|Location2.X=2066.025mil|Location1.Y=3058.873mil|Location2.Y=3066.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-SCK(2085mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1858.359mil|Location2.X=1866.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=1858.359mil|Location2.X=1866.025mil|Location1.Y=3128.873mil|Location2.Y=3136.539mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (Collision &lt; 10mil) Between Pad NRF24L01*-VCC(1885mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2052.655mil|Location2.X=2063.905mil|Location1.Y=2119.508mil|Location2.Y=2130.758mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2052.655mil|Location2.X=2063.905mil|Location1.Y=2119.508mil|Location2.Y=2130.758mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (3.13mil &lt; 10mil) Between Pad P3-3(2070mil,2160mil) on Multi-Layer And Text "P4" (2026mil,2059mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.13mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2715.757mil|Location2.X=2727.007mil|Location1.Y=2103.594mil|Location2.Y=2114.844mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2715.757mil|Location2.X=2727.007mil|Location1.Y=2103.594mil|Location2.Y=2114.844mil|Absolute=True">Silk To Solder Mask Clearance Constraint: (7.629mil &lt; 10mil) Between Pad U1-20(2681mil,2124.573mil) on Multi-Layer And Text "3.3V" (2847mil,2143.295mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.63mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br><a name="IDDNWX21J0T543FDMHCZ4OPASAMIIG5YMB3ST3BSKBTBGCAZGRUPNO"><table>
+<tr>
+<th style="text-align : left" colspan="1" class="rule">Silk to Silk (Clearance=10mil) (All),(All)</th>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2772.502mil|Location2.X=2780.169mil|Location1.Y=2095.139mil|Location2.Y=2102.805mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2772.502mil|Location2.X=2780.169mil|Location1.Y=2095.139mil|Location2.Y=2102.805mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "3.3V" (2847mil,2143.295mil) on Top Overlay And Track (2781mil,1928.073mil)(2781mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2827.135mil|Location2.X=2838.385mil|Location1.Y=2140.448mil|Location2.Y=2151.698mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2827.135mil|Location2.X=2838.385mil|Location1.Y=2140.448mil|Location2.Y=2151.698mil|Absolute=True">Silk To Silk Clearance Constraint: (4mil &lt; 10mil) Between Text "3.3V" (2847mil,2143.295mil) on Top Overlay And Track (2781mil,2153.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [4mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2821.194mil|Location2.X=2828.861mil|Location1.Y=4003.728mil|Location2.Y=4011.394mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2821.194mil|Location2.X=2828.861mil|Location1.Y=4003.728mil|Location2.Y=4011.394mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "B12" (2841.6mil,4047.073mil) on Top Overlay And Track (2830mil,3986.573mil)(2830mil,4186.573mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3122.716mil|Location2.X=3130.383mil|Location1.Y=4000.653mil|Location2.Y=4008.319mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3122.716mil|Location2.X=3130.383mil|Location1.Y=4000.653mil|Location2.Y=4008.319mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "GND" (3222mil,4049.344mil) on Top Overlay And Track (3129.2mil,3986.573mil)(3129.2mil,4186.573mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3122.716mil|Location2.X=3130.383mil|Location1.Y=4000.653mil|Location2.Y=4008.319mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3122.716mil|Location2.X=3130.383mil|Location1.Y=4000.653mil|Location2.Y=4008.319mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "GND" (3222mil,4049.344mil) on Top Overlay And Track (3130mil,3986.573mil)(3130mil,4186.573mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2017.2mil|Location2.X=2028.45mil|Location1.Y=2311.834mil|Location2.Y=2323.084mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2017.2mil|Location2.X=2028.45mil|Location1.Y=2311.834mil|Location2.Y=2323.084mil|Absolute=True">Silk To Silk Clearance Constraint: (8.106mil &lt; 10mil) Between Text "P3" (2026mil,2249mil) on Top Overlay And Track (2020mil,2325mil)(2020mil,2425mil) on Top Overlay Silk Text to Silk Clearance [8.106mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2020.375mil|Location2.X=2031.625mil|Location1.Y=2311.865mil|Location2.Y=2323.115mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2020.375mil|Location2.X=2031.625mil|Location1.Y=2311.865mil|Location2.Y=2323.115mil|Absolute=True">Silk To Silk Clearance Constraint: (7.019mil &lt; 10mil) Between Text "P3" (2026mil,2249mil) on Top Overlay And Track (2020mil,2325mil)(2320mil,2325mil) on Top Overlay Silk Text to Silk Clearance [7.019mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2022.167mil|Location2.X=2029.833mil|Location1.Y=2115.147mil|Location2.Y=2122.814mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2022.167mil|Location2.X=2029.833mil|Location1.Y=2115.147mil|Location2.Y=2122.814mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "P4" (2026mil,2059mil) on Top Overlay And Track (2020mil,2110mil)(2020mil,2210mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2022.167mil|Location2.X=2029.833mil|Location1.Y=2106.167mil|Location2.Y=2113.833mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=2022.167mil|Location2.X=2029.833mil|Location1.Y=2106.167mil|Location2.Y=2113.833mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "P4" (2026mil,2059mil) on Top Overlay And Track (2020mil,2110mil)(2320mil,2110mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3090.124mil|Location2.X=3097.791mil|Location1.Y=2144.239mil|Location2.Y=2151.906mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3090.124mil|Location2.X=3097.791mil|Location1.Y=2144.239mil|Location2.Y=2151.906mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "VBAT" (3219.151mil,2148.073mil) on Top Overlay And Track (2781mil,2153.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_odd" onmouseover="className = 'onmouseover_odd'" onmouseout="className = 'onmouseout_odd'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3177.167mil|Location2.X=3184.833mil|Location1.Y=2099.382mil|Location2.Y=2107.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3177.167mil|Location2.X=3184.833mil|Location1.Y=2099.382mil|Location2.Y=2107.048mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "VBAT" (3219.151mil,2148.073mil) on Top Overlay And Track (3181mil,1928.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+<tr class="onmouseout_even" onmouseover="className = 'onmouseover_even'" onmouseout="className = 'onmouseout_even'">
+<td class="column1"><a href="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3177.167mil|Location2.X=3184.833mil|Location1.Y=2099.382mil|Location2.Y=2107.048mil|Absolute=True" class="callback"><acronym title="dxpprocess://PCB:Zoom?document=C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc;viewname=PCBEditor;Action=AREA_DYNAMICZOOM|Location1.X=3177.167mil|Location2.X=3184.833mil|Location1.Y=2099.382mil|Location2.Y=2107.048mil|Absolute=True">Silk To Silk Clearance Constraint: (Collision &lt; 10mil) Between Text "VBAT" (3219.151mil,2148.073mil) on Top Overlay And Track (3181mil,1928.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]</acronym></a><br></td>
+</tr>
+</table></a><hr color="#EEEEEE"><a href="#top" style="font-size: 0.9em">Back to top</a><br><br></body>
+</html>

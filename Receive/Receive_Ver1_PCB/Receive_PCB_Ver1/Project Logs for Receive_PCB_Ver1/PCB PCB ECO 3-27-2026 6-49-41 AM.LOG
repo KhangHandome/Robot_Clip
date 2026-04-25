@@ -1,0 +1,110 @@
+Added Component: Designator=NRF24L01*(NRF24L01)
+Added Component: Designator=P1(HDR/Header/3)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P2(HDR/Header/3)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P3(HDR/Header/3)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P4(HDR/Header/3)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P5(HDR/Terminal/2)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P6(HDR/Header/6)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=U1(Stm32 BluePill)
+Added Pin To Net: NetName=5V Pin=P1-2
+Added Pin To Net: NetName=5V Pin=P2-2
+Added Pin To Net: NetName=5V Pin=P3-2
+Added Pin To Net: NetName=5V Pin=P4-2
+Added Pin To Net: NetName=5V Pin=P5-2
+Added Pin To Net: NetName=5V Pin=U1-18
+Added Net: Name=5V
+Added Pin To Net: NetName=CE Pin=NRF24L01*-CE
+Added Net: Name=CE
+Added Pin To Net: NetName=CSN Pin=NRF24L01*-CSN
+Added Net: Name=CSN
+Added Pin To Net: NetName=ENA Pin=P6-1
+Added Pin To Net: NetName=ENA Pin=U1-25
+Added Net: Name=ENA
+Added Pin To Net: NetName=ENB Pin=P6-6
+Added Pin To Net: NetName=ENB Pin=U1-26
+Added Net: Name=ENB
+Added Pin To Net: NetName=GND Pin=NRF24L01*-GND
+Added Pin To Net: NetName=GND Pin=P1-3
+Added Pin To Net: NetName=GND Pin=P2-3
+Added Pin To Net: NetName=GND Pin=P3-3
+Added Pin To Net: NetName=GND Pin=P4-3
+Added Pin To Net: NetName=GND Pin=P5-1
+Added Pin To Net: NetName=GND Pin=U1-19
+Added Pin To Net: NetName=GND Pin=U1-39
+Added Net: Name=GND
+Added Pin To Net: NetName=IN1 Pin=P6-2
+Added Pin To Net: NetName=IN1 Pin=U1-30
+Added Net: Name=IN1
+Added Pin To Net: NetName=IN2 Pin=P6-3
+Added Pin To Net: NetName=IN2 Pin=U1-29
+Added Net: Name=IN2
+Added Pin To Net: NetName=IN3 Pin=P6-4
+Added Pin To Net: NetName=IN3 Pin=U1-28
+Added Net: Name=IN3
+Added Pin To Net: NetName=IN4 Pin=P6-5
+Added Pin To Net: NetName=IN4 Pin=U1-27
+Added Net: Name=IN4
+Added Pin To Net: NetName=IRQ Pin=NRF24L01*-IRQ
+Added Net: Name=IRQ
+Added Pin To Net: NetName=MISO Pin=NRF24L01*-MISO
+Added Pin To Net: NetName=MISO Pin=U1-12
+Added Net: Name=MISO
+Added Pin To Net: NetName=MOSI Pin=NRF24L01*-MOSI
+Added Pin To Net: NetName=MOSI Pin=U1-13
+Added Net: Name=MOSI
+Added Pin To Net: NetName=PWM_S1 Pin=P1-1
+Added Pin To Net: NetName=PWM_S1 Pin=U1-5
+Added Net: Name=PWM_S1
+Added Pin To Net: NetName=PWM_S2 Pin=P2-1
+Added Pin To Net: NetName=PWM_S2 Pin=U1-6
+Added Net: Name=PWM_S2
+Added Pin To Net: NetName=PWM_S3 Pin=P3-1
+Added Pin To Net: NetName=PWM_S3 Pin=U1-7
+Added Net: Name=PWM_S3
+Added Pin To Net: NetName=PWM_S4 Pin=P4-1
+Added Pin To Net: NetName=PWM_S4 Pin=U1-8
+Added Net: Name=PWM_S4
+Added Pin To Net: NetName=SCK Pin=NRF24L01*-SCK
+Added Pin To Net: NetName=SCK Pin=U1-11
+Added Net: Name=SCK
+Added Pin To Net: NetName=VCC Pin=NRF24L01*-VCC
+Added Pin To Net: NetName=VCC Pin=U1-38
+Added Net: Name=VCC
+Added Class: Name=SCH
+Added Rule: Name=Schematic Supply Nets

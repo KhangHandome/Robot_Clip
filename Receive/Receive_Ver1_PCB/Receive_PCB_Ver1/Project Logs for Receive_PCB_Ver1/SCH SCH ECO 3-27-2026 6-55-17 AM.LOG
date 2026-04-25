@@ -1,0 +1,8 @@
+Replace Part NRF24L01* NRF24L01 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with NRF24L01 from NRF24L01.IntLib
+Replace Part P1 Header 3 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with Header 3 from connectors.SchLib
+Replace Part P2 Header 3 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with Header 3 from connectors.SchLib
+Replace Part P3 Header 3 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with Header 3 from connectors.SchLib
+Replace Part P4 Header 3 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with Header 3 from connectors.SchLib
+Replace Part P5 Header 2 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with Header 2 from connectors.SchLib
+Replace Part P6 Header 6 in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with Header 6 from connectors.SchLib
+Replace Part U1 BluePill in C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\SCH.SchDoc with BluePill from Stm32 Blue Pill.IntLib

@@ -1,0 +1,50 @@
+Removed Pin From Net: NetName=VCC Pin=U1-39
+Added Component: Designator=P1(HDR/Header/5)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P2(HDR/Header/5)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Component: Designator=P3(HDR/Header/5)
+Add component (AddParameter): Name = "BRAND"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PACKAGE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "PART NO"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "STOCK CODE"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "SUPPLIER"; Value = ""; VariantName = "[No Variations]"
+Add component (AddParameter): Name = "TYPE"; Value = ""; VariantName = "[No Variations]"
+Added Pin To Net: NetName=GND Pin=P1-1
+Added Pin To Net: NetName=VCC Pin=P1-2
+Added Pin To Net: NetName=GND Pin=P2-1
+Added Pin To Net: NetName=VCC Pin=P2-2
+Added Pin To Net: NetName=GND Pin=P3-1
+Added Pin To Net: NetName=VCC Pin=P3-2
+Added Pin To Net: NetName=VCC Pin=U1-38
+Added Pin To Net: NetName=Motion_X Pin=P1-3
+Added Pin To Net: NetName=Motion_X Pin=U1-30
+Added Net: Name=Motion_X
+Added Pin To Net: NetName=Motion_Y Pin=P1-4
+Added Pin To Net: NetName=Motion_Y Pin=U1-29
+Added Net: Name=Motion_Y
+Added Pin To Net: NetName=S1_X Pin=P2-3
+Added Pin To Net: NetName=S1_X Pin=U1-28
+Added Net: Name=S1_X
+Added Pin To Net: NetName=S1_Y Pin=P2-4
+Added Pin To Net: NetName=S1_Y Pin=U1-27
+Added Net: Name=S1_Y
+Added Pin To Net: NetName=S2_X Pin=P3-3
+Added Pin To Net: NetName=S2_X Pin=U1-26
+Added Net: Name=S2_X
+Added Pin To Net: NetName=S2_Y Pin=P3-4
+Added Pin To Net: NetName=S2_Y Pin=U1-25
+Added Net: Name=S2_Y
+Added Member To Class: ClassName=Sheet2 Member=Component P1 Motion Control
+Added Member To Class: ClassName=Sheet2 Member=Component P2 SERVO1
+Added Member To Class: ClassName=Sheet2 Member=Component P3 SERVO2

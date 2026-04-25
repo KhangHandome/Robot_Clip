@@ -1,0 +1,2 @@
+C:/Users/maith/STM32Cube/Repository/STM32Cube_FW_F1_V1.8.7/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_iwdg.c:164:19:HAL_IWDG_Init	24	static
+C:/Users/maith/STM32Cube/Repository/STM32Cube_FW_F1_V1.8.7/Drivers/STM32F1xx_HAL_Driver/Src/stm32f1xx_hal_iwdg.c:238:19:HAL_IWDG_Refresh	16	static

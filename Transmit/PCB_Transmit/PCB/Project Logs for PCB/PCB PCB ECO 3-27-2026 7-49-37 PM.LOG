@@ -1,0 +1,39 @@
+Removed Pin From Net: NetName=GND Pin=P1-1
+Removed Pin From Net: NetName=VCC Pin=P1-2
+Removed Pin From Net: NetName=Motion_X Pin=P1-3
+Removed Pin From Net: NetName=Motion_Y Pin=P1-4
+Removed Pin From Net: NetName=GND Pin=P2-1
+Removed Pin From Net: NetName=VCC Pin=P2-2
+Removed Pin From Net: NetName=S1_X Pin=P2-3
+Removed Pin From Net: NetName=S1_Y Pin=P2-4
+Removed Pin From Net: NetName=GND Pin=P3-1
+Removed Pin From Net: NetName=VCC Pin=P3-2
+Removed Pin From Net: NetName=S2_X Pin=P3-3
+Removed Pin From Net: NetName=S2_Y Pin=P3-4
+Removed Member From Class: ClassName=Sheet2 Member=P1
+Removed Member From Class: ClassName=Sheet2 Member=P2
+Removed Member From Class: ClassName=Sheet2 Member=P3
+Added Component: Designator=*1(PCBComponent_1)
+Added Component: Designator=*2(PCBComponent_1)
+Added Component: Designator=*(PCBComponent_1)
+Added Pin To Net: NetName=VCC Pin=*1-H1
+Added Pin To Net: NetName=S1_Y Pin=*1-H2
+Added Pin To Net: NetName=GND Pin=*1-H3
+Added Pin To Net: NetName=VCC Pin=*1-V1
+Added Pin To Net: NetName=S1_X Pin=*1-V2
+Added Pin To Net: NetName=GND Pin=*1-V3
+Added Pin To Net: NetName=VCC Pin=*2-H1
+Added Pin To Net: NetName=S2_Y Pin=*2-H2
+Added Pin To Net: NetName=GND Pin=*2-H3
+Added Pin To Net: NetName=VCC Pin=*2-V1
+Added Pin To Net: NetName=S2_X Pin=*2-V2
+Added Pin To Net: NetName=GND Pin=*2-V3
+Added Pin To Net: NetName=VCC Pin=*-H1
+Added Pin To Net: NetName=Motion_Y Pin=*-H2
+Added Pin To Net: NetName=GND Pin=*-H3
+Added Pin To Net: NetName=VCC Pin=*-V1
+Added Pin To Net: NetName=Motion_X Pin=*-V2
+Added Pin To Net: NetName=GND Pin=*-V3
+Added Member To Class: ClassName=Sheet2 Member=Component *1 Component_1
+Added Member To Class: ClassName=Sheet2 Member=Component *2 Component_1
+Added Member To Class: ClassName=Sheet2 Member=Component * Component_1

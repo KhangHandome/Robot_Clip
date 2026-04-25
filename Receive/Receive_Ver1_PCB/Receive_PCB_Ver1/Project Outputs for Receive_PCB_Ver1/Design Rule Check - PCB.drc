@@ -1,0 +1,87 @@
+Protel Design System Design Rule Check
+PCB File : C:\Users\maith\Documents\GitWork\Prozect_Personal\Robot_Controller\Receive\Receive_Ver1_PCB\Receive_PCB_Ver1\PCB.PcbDoc
+Date     : 3/27/2026
+Time     : 7:52:33 AM
+
+Processing Rule : Clearance Constraint (Gap=10mil) (All),(All)
+   Violation between Clearance Constraint: (9.11mil < 10mil) Between Region (0 hole(s)) Bottom Layer And Track (2572.421mil,3474.573mil)(2620.517mil,3474.573mil) on Bottom Layer 
+   Violation between Clearance Constraint: (9.11mil < 10mil) Between Region (0 hole(s)) Bottom Layer And Track (2620.517mil,3474.573mil)(2670.517mil,3524.573mil) on Bottom Layer 
+Rule Violations :2
+
+Processing Rule : Short-Circuit Constraint (Allowed=No) (All),(All)
+Rule Violations :0
+
+Processing Rule : Un-Routed Net Constraint ( (All) )
+   Violation between Un-Routed Net Constraint: Net GND Between Pad U1-19(2681mil,2224.573mil) on Multi-Layer And Track (3700mil,2230mil)(3735mil,2265mil) on Bottom Layer 
+   Violation between Un-Routed Net Constraint: Track (1670mil,1700mil)(1670mil,4415mil) on Bottom Layer Dead Copper - Net Not Assigned.
+   Violation between Un-Routed Net Constraint: Track (1670mil,1700mil)(4145mil,1700mil) on Bottom Layer Dead Copper - Net Not Assigned.
+   Violation between Un-Routed Net Constraint: Track (1670mil,4415mil)(4145mil,4415mil) on Bottom Layer Dead Copper - Net Not Assigned.
+   Violation between Un-Routed Net Constraint: Track (4145mil,1700mil)(4145mil,4415mil) on Bottom Layer Dead Copper - Net Not Assigned.
+Rule Violations :5
+
+Processing Rule : Modified Polygon (Allow modified: No), (Allow shelved: No)
+Rule Violations :0
+
+Processing Rule : Width Constraint (Min=10mil) (Max=50mil) (Preferred=40mil) (All)
+   Violation between Width Constraint: Track (1670mil,1700mil)(1670mil,4415mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil
+   Violation between Width Constraint: Track (1670mil,1700mil)(4145mil,1700mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil
+   Violation between Width Constraint: Track (1670mil,4415mil)(4145mil,4415mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil
+   Violation between Width Constraint: Track (4145mil,1700mil)(4145mil,4415mil) on Bottom Layer Actual Width = 10mil, Target Width = 20mil
+Rule Violations :4
+
+Processing Rule : Routing Topology Rule(Topology=Shortest) (All)
+Rule Violations :0
+
+Processing Rule : Power Plane Connect Rule(Relief Connect )(Expansion=20mil) (Conductor Width=10mil) (Air Gap=10mil) (Entries=4) (All)
+Rule Violations :0
+
+Processing Rule : Hole Size Constraint (Min=1mil) (Max=100mil) (All)
+Rule Violations :0
+
+Processing Rule : Hole To Hole Clearance (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Minimum Solder Mask Sliver (Gap=10mil) (All),(All)
+Rule Violations :0
+
+Processing Rule : Silk To Solder Mask (Clearance=10mil) (IsPad),(All)
+   Violation between Silk To Solder Mask Clearance Constraint: (5.355mil < 10mil) Between Arc (1835mil,3097.706mil) on Top Overlay And Pad NRF24L01*-GND(1885mil,3047.706mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [5.355mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (8.578mil < 10mil) Between Arc (2228.05mil,3640mil) on Top Overlay And Pad R1-1(2150mil,3640mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [8.579mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.755mil < 10mil) Between Arc (2372.5mil,3640mil) on Top Overlay And Pad R1-2(2450mil,3640mil) on Multi-Layer [Top Overlay] to [Top Solder] clearance [7.755mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-CE(1985mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-CSN(1985mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-GND(1885mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-IRQ(2185mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-MISO(2185mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-MOSI(2085mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-SCK(2085mil,3047.706mil) on Multi-Layer And Track (1835mil,3062.706mil)(2235mil,3062.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (Collision < 10mil) Between Pad NRF24L01*-VCC(1885mil,3147.706mil) on Multi-Layer And Track (1835mil,3132.706mil)(2235mil,3132.706mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [0mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (3.13mil < 10mil) Between Pad P3-3(2070mil,2160mil) on Multi-Layer And Text "P4" (2026mil,2059mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [3.13mil]
+   Violation between Silk To Solder Mask Clearance Constraint: (7.629mil < 10mil) Between Pad U1-20(2681mil,2124.573mil) on Multi-Layer And Text "3.3V" (2847mil,2143.295mil) on Top Overlay [Top Overlay] to [Top Solder] clearance [7.63mil]
+Rule Violations :13
+
+Processing Rule : Silk to Silk (Clearance=10mil) (All),(All)
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "3.3V" (2847mil,2143.295mil) on Top Overlay And Track (2781mil,1928.073mil)(2781mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (4mil < 10mil) Between Text "3.3V" (2847mil,2143.295mil) on Top Overlay And Track (2781mil,2153.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [4mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "B12" (2841.6mil,4047.073mil) on Top Overlay And Track (2830mil,3986.573mil)(2830mil,4186.573mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "GND" (3222mil,4049.344mil) on Top Overlay And Track (3129.2mil,3986.573mil)(3129.2mil,4186.573mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "GND" (3222mil,4049.344mil) on Top Overlay And Track (3130mil,3986.573mil)(3130mil,4186.573mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (8.106mil < 10mil) Between Text "P3" (2026mil,2249mil) on Top Overlay And Track (2020mil,2325mil)(2020mil,2425mil) on Top Overlay Silk Text to Silk Clearance [8.106mil]
+   Violation between Silk To Silk Clearance Constraint: (7.019mil < 10mil) Between Text "P3" (2026mil,2249mil) on Top Overlay And Track (2020mil,2325mil)(2320mil,2325mil) on Top Overlay Silk Text to Silk Clearance [7.019mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "P4" (2026mil,2059mil) on Top Overlay And Track (2020mil,2110mil)(2020mil,2210mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "P4" (2026mil,2059mil) on Top Overlay And Track (2020mil,2110mil)(2320mil,2110mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "VBAT" (3219.151mil,2148.073mil) on Top Overlay And Track (2781mil,2153.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "VBAT" (3219.151mil,2148.073mil) on Top Overlay And Track (3181mil,1928.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+   Violation between Silk To Silk Clearance Constraint: (Collision < 10mil) Between Text "VBAT" (3219.151mil,2148.073mil) on Top Overlay And Track (3181mil,1928.073mil)(3181mil,2153.073mil) on Top Overlay Silk Text to Silk Clearance [0mil]
+Rule Violations :12
+
+Processing Rule : Net Antennae (Tolerance=0mil) (All)
+Rule Violations :0
+
+Processing Rule : Height Constraint (Min=0mil) (Max=1000mil) (Prefered=500mil) (All)
+Rule Violations :0
+
+
+Violations Detected : 36
+Waived Violations : 0
+Time Elapsed        : 00:00:00

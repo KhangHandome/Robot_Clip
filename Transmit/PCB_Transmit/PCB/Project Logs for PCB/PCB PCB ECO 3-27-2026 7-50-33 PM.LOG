@@ -1,0 +1,10 @@
+Added Component: Designator=NRF24L01*(NRF24L01)
+Added Pin To Net: NetName=CE Pin=NRF24L01*-CE
+Added Pin To Net: NetName=CSN Pin=NRF24L01*-CSN
+Added Pin To Net: NetName=GND Pin=NRF24L01*-GND
+Added Pin To Net: NetName=IRQ Pin=NRF24L01*-IRQ
+Added Pin To Net: NetName=MISO Pin=NRF24L01*-MISO
+Added Pin To Net: NetName=MOSI Pin=NRF24L01*-MOSI
+Added Pin To Net: NetName=SCK Pin=NRF24L01*-SCK
+Added Pin To Net: NetName=VCC Pin=NRF24L01*-VCC
+Added Member To Class: ClassName=Sheet2 Member=Component NRF24L01* NRF24L01
